@@ -45,7 +45,7 @@ namespace Services.Database
             return 0;
         }
 
-        public async Task<List<UserData>> GetLeaderboardAsync(int topCount = 10)
+        public async Task<List<UserData>> GetLeaderboardAsync(int topCount)
         {
             var snapshot = await _dbReference.Child("users").OrderByChild("score").LimitToLast(topCount).GetValueAsync();
             var leaderboard = new List<UserData>();

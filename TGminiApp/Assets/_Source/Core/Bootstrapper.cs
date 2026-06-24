@@ -45,6 +45,5 @@ namespace Core
         }
 
         private async void OnApplicationQuit() => await _databaseService.SaveScoreAsync(_score.CurrentValue);
-        private async void OnApplicationPause(bool pause) { if (pause) await _databaseService.SaveScoreAsync(_score.CurrentValue); }
     }
 }
